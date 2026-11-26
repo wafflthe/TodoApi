@@ -14,3 +14,5 @@ Deletes a task based on ID: /task/{task_id}/delete
 Resets and deletes entire Todolist: /task/reset
 
 Download from TestPyPi here: https://test.pypi.org/project/resolution-week3-Waffl/#description
+
+Currently hosted and accessible at: https://todoapi.squilbert.hackclub.app/docs
