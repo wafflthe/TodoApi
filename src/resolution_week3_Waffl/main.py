@@ -36,19 +36,19 @@ async def tasks(done: bool | None = None, search: str | None = None):
 # get all tasks + option to search by completion + option to search by name (Case sensetive)
 
 @app.post("/tasks")
-async def new_task(task: str):
+def new_task(body: TaskBody):
     tasks = load_tasks()
     if len(tasks) == 0:
         new_id = 1
     else:
         new_id = tasks[-1]["id"] + 1
-    tasks.append({"id": new_id, "task": task, "done": False})
+    tasks.append({"id": new_id, "task": body.task, "done": False})
     save_tasks(tasks)
-    return f"Task {task} added with ID of {new_id}"
+    return f"Task {body.task} added with ID of {new_id}"
 #add new task
 
 @app.patch("/tasks/{task_id}/complete")
-async def complete_task(task_id: int):
+def complete_task(task_id: int):
     tasks = load_tasks()
     for task in tasks:
         if task["id"] == task_id:
@@ -59,17 +59,17 @@ async def complete_task(task_id: int):
 #mark task deleted based on number
         
 @app.delete("/tasks/{task_id}/delete")
-async def delete_task(task_id: int):
+def delete_task(task_id: int):
     tasks = load_tasks()
     new_tasks = []
     for task in tasks:
             if task["id"] != task_id:
                 new_tasks.append(task)
-    tasks = new_tasks
 
     if len(new_tasks) == len(tasks):
         raise HTTPException(status_code=404, detail=f"Task ID {task_id} not found")
-    
+
+    tasks = new_tasks
     save_tasks(tasks)
     return f"Task number {task_id} was deleted"
 #delete a task from your list
